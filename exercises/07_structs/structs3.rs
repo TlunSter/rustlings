@@ -11,18 +11,25 @@ struct Fireworks {
 }
 
 // TODO: Turn this function into an associated function on `Fireworks`.
-fn new_fireworks() -> Fireworks {
-    Fireworks { rockets: 0 }
+impl Fireworks {
+    fn new() -> Self {
+    Self { rockets: 0 }
+}
 }
 
 // TODO: Turn this function into a method on `Fireworks`.
-fn add_rockets(fireworks: &mut Fireworks, rockets: usize) {
-    fireworks.rockets += rockets
+impl Fireworks {
+    fn add_rockets(&mut self, rockets: usize) {
+        self.rockets += rockets
+    }
 }
 
+
 // TODO: Turn this function into a method on `Fireworks`.
-fn start(fireworks: Fireworks) -> String {
-    "🚀".repeat(fireworks.rockets)
+impl Fireworks {
+    fn start(self) -> String {
+        "🚀".repeat(self.rockets)
+    }
 }
 
 fn main() {

@@ -28,6 +28,16 @@ mod my_module {
 
     // TODO: Complete the function as described above.
     // pub fn transformer(input: ???) -> ??? { ??? }
+    pub fn transformer(input: Vec<(String, Command)>) -> Vec<String> {
+        let mut vec = Vec::new();
+
+        for (s, inp)  in input{
+            match inp {
+            Command::Uppercase => 
+        }
+        }
+
+    }
 }
 
 fn main() {
