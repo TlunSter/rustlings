@@ -24,6 +24,7 @@ enum Command {
 }
 
 mod my_module {
+    use crate::append_bar;
     use super::Command;
 
     // TODO: Complete the function as described above.
@@ -31,15 +32,24 @@ mod my_module {
     pub fn transformer(input: Vec<(String, Command)>) -> Vec<String> {
         let mut vec = Vec::new();
 
-        for (s, inp)  in input{
-            match inp {
-            Command::Uppercase => 
+        for (s, c) in input{
+            let transformed = match c{
+                Command::Trim => s.trim().to_string(),
+                Command::Uppercase => s.to_uppercase(),
+                Command::Append(x) => append_bar(s, x) 
+            };
+            vec.push(transformed);
         }
-        }
-
+    vec
     }
 }
 
+fn append_bar(mut string: String, amount:usize) -> String{
+    for _i in 0..amount{
+        string.push_str("bar");
+    }
+    string
+}
 fn main() {
     // You can optionally experiment here.
 }
@@ -49,6 +59,7 @@ mod tests {
     // TODO: What do we need to import to have `transformer` in scope?
     // use ???;
     use super::Command;
+    use super::my_module::transformer;
 
     #[test]
     fn it_works() {
@@ -58,6 +69,7 @@ mod tests {
             ("foo".to_string(), Command::Append(1)),
             ("bar".to_string(), Command::Append(5)),
         ];
+
         let output = transformer(input);
 
         assert_eq!(
